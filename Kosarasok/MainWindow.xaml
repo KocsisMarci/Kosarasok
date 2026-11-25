@@ -5,18 +5,52 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Kosarasok"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Kosár játékosok" Height="450" Width="800">
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Width" Value="145"></Setter>
+            <Setter Property="Height" Value="20"></Setter>
+        </Style>
+    </Window.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="40"></RowDefinition>
-            <RowDefinition Height="5*"></RowDefinition>
-            <RowDefinition Height="1*"></RowDefinition>
+            <RowDefinition Height="7*"></RowDefinition>
+            <RowDefinition Height="2*"></RowDefinition>
 
         </Grid.RowDefinitions>
 
         <WrapPanel Grid.Row="0">
             <Label Margin="10 5 0 0" Content="Csapat:"></Label>
-            
+            <ComboBox Width="120" Height="30"></ComboBox>
+            <Label Margin="10 5 0 0" Content="Min. pont átlag:"></Label>
+            <Slider Margin="10 10 0 0" Minimum="1" Maximum="100" Width="100" Height="30"></Slider>
+
+            <CheckBox Margin="65 10 0 0" x:Name="atlagAlattiakLegyenek"></CheckBox>
+            <Label Margin="10 5 0 0" Content="15 pontátlag alattiak" x:Name="mennyiPontAlattIro"></Label>
         </WrapPanel>
+
+        <DataGrid Grid.Row="1" x:Name="dataGrid"></DataGrid>
+
+        <UniformGrid Grid.Row="2" Columns="5" Rows="3">
+            <Button Content="1. Összes játékos" Click="Button_Click"></Button>
+            <Button Content="2. Top 3 pontszerző" Click="Button_Click_1"></Button>
+            <Button Content="3. Pontátlag és hatékonyság is 20 felett" Click="Button_Click_2"></Button>
+            <Button Content="4. Legtöbb meccs" Click="Button_Click_3"></Button>
+            <Button Content="5. Csapat átlag pont" Click="Button_Click_4"></Button>
+            <Button Content="6. Csapat átlag hatékonyság" Click="Button_Click_5"></Button>
+            <Button Content="7. Gyenge játékosok" Click="Button_Click_6"></Button>
+            <Button Content="8. Rendezés pontátlag szerint" Click="Button_Click_7"></Button>
+            <Button Content="9. Rendezés hatékonyság szerint" Click="Button_Click_8"></Button>
+            <Button Content="10. Játékosok száma csapatonként" Click="Button_Click_9"></Button>
+            <Button Content="11. Átlag pont csapatonként" Click="Button_Click_10"></Button>
+            <Button Content="12. Top 5 pontátlag + hatékonyság" Click="Button_Click_11"></Button>
+            <Button Content="13. Legkevesebb meccs" Click="Button_Click_12"></Button>
+            <Button Content="14. Lepattantó átlag szerint" Click="Button_Click_13"></Button>
+            <Button Content="15. Keresztnevek szerint" Click="Button_Click_14"></Button>
+
+        </UniformGrid>
     </Grid>
 </Window>
