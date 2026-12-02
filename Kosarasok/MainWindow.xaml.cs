@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.Security.RightsManagement;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -47,6 +48,16 @@ namespace Kosarasok
         };
 
 
+        public class PontAtlagHatekonysagDTO {
+                public int PontAtlag { get; set; }
+                public int HatekonysagMutato { get; set; }
+
+            public PontAtlagHatekonysagDTO(int pAtlag, int hMutato) {
+                this.PontAtlag = pAtlag;
+                this.HatekonysagMutato = hMutato;
+            }
+        };
+
 
         public List<Jatekos> jatekosok = new List<Jatekos> {
             new Jatekos("Zsótér Máté", "Falco KC Szombathely", 22, 15, 5, 20),
@@ -69,6 +80,8 @@ new Jatekos("Molnár Dávid", "Sopron KC", 17, 11, 5, 16)
 
 
 
+       
+
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
@@ -78,17 +91,41 @@ new Jatekos("Molnár Dávid", "Sopron KC", 17, 11, 5, 16)
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
+            var top3 = jatekosok.OrderByDescending(jatekos => jatekos.PontAtlag).Take(3).ToList();
+
+            dataGrid.ItemsSource = top3;
 
         }
 
         private void Button_Click_2(object sender, RoutedEventArgs e)
         {
+            //A 20 felett én most a lejátszott meccs számra gondoltam.
 
+            List<Jatekos> huszFelettiek = jatekosok.Where(jatekos => jatekos.LejatszottMeccsek > 20).ToList();
+
+            List<PontAtlagHatekonysagDTO> megfeleloek = new List<PontAtlagHatekonysagDTO> { };
+
+            foreach (Jatekos jatekos in huszFelettiek) {
+                megfeleloek.Add(new PontAtlagHatekonysagDTO(jatekos.PontAtlag, jatekos.HatekonysagiMutato));
+            }
+
+            dataGrid.ItemsSource = megfeleloek;
         }
 
         private void Button_Click_3(object sender, RoutedEventArgs e)
         {
+            int maxMeccs = jatekosok[0].LejatszottMeccsek;
 
+            foreach (Jatekos jatekos in jatekosok) {
+                if (jatekos.LejatszottMeccsek > maxMeccs) {
+                    maxMeccs = jatekos.LejatszottMeccsek;
+
+                }
+            }
+
+            List<Jatekos> talalat = jatekosok.Where(jatekos => jatekos.LejatszottMeccsek==maxMeccs).ToList();
+
+            dataGrid.ItemsSource =talalat;
         }
 
         private void Button_Click_4(object sender, RoutedEventArgs e)
@@ -108,12 +145,18 @@ new Jatekos("Molnár Dávid", "Sopron KC", 17, 11, 5, 16)
 
         private void Button_Click_7(object sender, RoutedEventArgs e)
         {
+            //Ha növekvőbe rendeznék akkor csak simán OrderBy lenne
 
+            var rendezve = jatekosok.OrderByDescending(jatekos => jatekos.PontAtlag).ToList();
+
+            dataGrid.ItemsSource = rendezve;
         }
 
         private void Button_Click_8(object sender, RoutedEventArgs e)
         {
+            //A változatosság kedvéért most ez növekvő rendezés lesz.
 
+            dataGrid.ItemsSource= jatekosok.OrderBy(jatekos => jatekos.HatekonysagiMutato);
         }
 
         private void Button_Click_9(object sender, RoutedEventArgs e)
@@ -133,16 +176,38 @@ new Jatekos("Molnár Dávid", "Sopron KC", 17, 11, 5, 16)
 
         private void Button_Click_12(object sender, RoutedEventArgs e)
         {
+            int maxMeccs = jatekosok[0].LejatszottMeccsek;
 
+            foreach (Jatekos jatekos in jatekosok)
+            {
+                if (jatekos.LejatszottMeccsek > maxMeccs)
+                {
+                    maxMeccs = jatekos.LejatszottMeccsek;
+
+                }
+            }
+
+            List<Jatekos> talalat = jatekosok.Where(jatekos => jatekos.LejatszottMeccsek == maxMeccs).ToList();
+
+            dataGrid.ItemsSource = talalat;
         }
 
         private void Button_Click_13(object sender, RoutedEventArgs e)
         {
+            var rendezve = jatekosok.OrderByDescending(jatekos => jatekos.LepattanoAtlag).ToList();
+
+            dataGrid.ItemsSource = rendezve;
+
 
         }
 
         private void Button_Click_14(object sender, RoutedEventArgs e)
         {
+            //Most ez nemzyx hanem abc szerint lesz rendezve, és mivel keresztnév szerint kell szűrni, de teljes névként van tárolva név, így indokolt a split
+
+            var rendezve = jatekosok.OrderBy(jatekos => jatekos.JatekosNeve.Split(' ')[1]).ToList();
+
+            dataGrid.ItemsSource = rendezve;
 
         }
     }
